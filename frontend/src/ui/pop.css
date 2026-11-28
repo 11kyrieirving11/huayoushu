@@ -1,0 +1,1430 @@
+﻿/* ============================================================================
+   波普艺术（Pop Art）风格层
+   ----------------------------------------------------------------------------
+   本文件在 tokens.css / ui.css 之后加载，用同一套 --ui-* 变量把旧的「暖白＋松绿」
+   换成波普配色与硬边几何，页面结构、字段、路由、业务含义都不变。
+
+   规则来源：dsh-pop-art-prompt.md（硬提示词）
+   - 粗黑边框 ≥2px，主要组件 4px
+   - 硬偏移阴影 4px 4px 0 #000，hover 6px 6px 0 #000，active 收到 2px
+   - 纯色平涂：黄 #ffdd00 / 粉 #ff69b4 / 蓝 #00bfff，禁止渐变填充
+   - 双层本戴网点：黑点常驻，红点 hover 出现并错开半格
+   - 动效 100ms ease-out；hover 同时 scale + rotate + 位移
+   - 圆角不超过 8px，不用柔和阴影
+   ============================================================================ */
+
+:root {
+  --ui-bg: #ffffff;
+  --ui-surface: #ffffff;
+  --ui-sunken: #fff9d6;
+  --ui-ink: #000000;
+  --ui-ink-2: #111111;
+  --ui-ink-3: #1f1f1f;
+  --ui-line: #000000;
+  --ui-line-soft: #000000;
+  --ui-brand: #ffdd00;
+  --ui-brand-soft: #fff2a8;
+  --ui-brand-line: #000000;
+  --ui-teal: #00bfff;
+  --ui-teal-soft: #cdf2ff;
+  --ui-pink: #ff69b4;
+  --ui-pink-soft: #ffd6ea;
+  --ui-ok: #38d15a;
+  --ui-ok-soft: #d6f8dc;
+  --ui-warn: #ffdd00;
+  --ui-warn-soft: #fff3b0;
+  --ui-danger: #ff2d55;
+  --ui-danger-soft: #ffd4dc;
+  --ui-focus: #00bfff;
+
+  --ui-r-sm: 0px;
+  --ui-r-md: 0px;
+  --ui-r-lg: 0px;
+  --ui-r-pill: 0px;
+
+  --ui-shadow-1: 3px 3px 0 #000;
+  --ui-shadow-2: 4px 4px 0 #000;
+
+  --ui-hair: 2px;
+  --ui-bw: 3px;
+  --ui-bw-bold: 4px;
+
+  --pop-yellow: #ffdd00;
+  --pop-pink: #ff69b4;
+  --pop-blue: #00bfff;
+  --pop-ease: 100ms ease-out;
+}
+
+/* ---------------------------------------------------------------- 底板与网点 */
+
+body {
+  background-color: #ffffff;
+  color: #000;
+  /* 双层本戴网点：黑点常驻 + 红点错开半格；都是硬边圆点，不是渐变填充 */
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.16) 1.6px, transparent 1.7px),
+    radial-gradient(circle at 5px 5px, rgba(255, 45, 85, 0.1) 1.4px, transparent 1.5px);
+  background-size: 8px 8px, 8px 8px;
+  background-attachment: fixed;
+  font-family: var(--ui-font);
+}
+
+/* 内容表面盖住背景网点，保证正文对比度；卡片自己再贴一层网点做装饰 */
+.app-main,
+.app-rail,
+.app-tabbar {
+  background-color: #fff;
+}
+
+.app-rail {
+  border-right: var(--ui-bw-bold) solid #000;
+}
+
+.app-tabbar {
+  border-top: var(--ui-bw-bold) solid #000;
+  background-color: #fff;
+  box-shadow: 0 -4px 0 #000;
+}
+
+/* ---------------------------------------------------------------- 排版 */
+
+.page-title,
+.section-title,
+.ov-amount,
+.ov-side-value,
+.ui-stat-value,
+.amount,
+.c-amount {
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.page-title {
+  letter-spacing: 0.02em;
+}
+
+.page-lede,
+.section-note,
+.field-hint,
+.cell-sub,
+.ov-range {
+  color: #000;
+}
+
+/* 小标签类：黑底描边 + 纯色块，不靠灰色区分 */
+.tag {
+  border: 2px solid #000;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.tag-teal {
+  background: var(--pop-blue);
+  color: #000;
+}
+
+.tag-warn {
+  background: var(--pop-yellow);
+  color: #000;
+}
+
+.tag-danger {
+  background: var(--pop-pink);
+  color: #000;
+}
+
+.tag-ghost {
+  background: #fff;
+}
+
+/* ---------------------------------------------------------------- 按钮 */
+
+.btn {
+  border: var(--ui-bw) solid #000;
+  border-radius: 0;
+  box-shadow: var(--ui-shadow-2);
+  background: var(--pop-yellow);
+  color: #000;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  transition:
+    transform var(--pop-ease),
+    box-shadow var(--pop-ease),
+    background-color var(--pop-ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--pop-yellow);
+  box-shadow: 6px 6px 0 #000;
+  transform: translate(-2px, -2px) scale(1.04) rotate(-2deg);
+}
+
+.btn:active:not(:disabled) {
+  box-shadow: 2px 2px 0 #000;
+  transform: translate(4px, 4px) scale(0.97) rotate(1deg);
+}
+
+.btn-ghost,
+.btn-quiet {
+  background: #fff;
+}
+
+.btn-ghost:hover:not(:disabled),
+.btn-quiet:hover:not(:disabled) {
+  background: var(--pop-blue);
+}
+
+.btn-danger {
+  background: var(--pop-pink);
+  color: #000;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--pop-pink);
+}
+
+.btn:disabled {
+  background: #e9e9e9;
+  color: #4a4a4a;
+  box-shadow: 2px 2px 0 #000;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- 卡片与分区 */
+
+.section,
+.card,
+.ov-main,
+.ov-side-card,
+.chart-card,
+.trio,
+.table-card,
+.auth-card,
+.bl-filters,
+.bl-bulk,
+.reconcile,
+.insight,
+.ai-panel {
+  border: var(--ui-bw-bold) solid #000;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: var(--ui-shadow-2);
+}
+
+.section-head {
+  border-bottom: var(--ui-bw) solid #000;
+  padding-bottom: var(--ui-s2);
+}
+
+/* 统计块：黄底 + 黑框 + 网点点缀 */
+.trio-cell,
+.ui-stat,
+.ov-side-card {
+  border: var(--ui-bw) solid #000;
+  border-radius: 0;
+  background: var(--pop-yellow);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.ov-side-card:nth-child(2),
+.ui-stat:nth-child(2) {
+  background: var(--pop-pink);
+}
+
+.ov-side-card:nth-child(3),
+.ui-stat:nth-child(3) {
+  background: var(--pop-blue);
+}
+
+/* ---------------------------------------------------------------- 提示条 */
+
+
+
+/* ---------------------------------------------------------------- 表单控件 */
+
+input,
+select,
+textarea,
+.field input,
+.field select,
+.field textarea,
+.c-cat select,
+.money-wrap,
+.bl-toolbar input,
+.bl-toolbar select {
+  border: var(--ui-bw) solid #000 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  color: #000 !important;
+  box-shadow: 2px 2px 0 #000;
+  transition:
+    box-shadow var(--pop-ease),
+    transform var(--pop-ease);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--pop-blue);
+  outline-offset: 1px;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.field-label {
+  color: #000;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* ---------------------------------------------------------------- 导航 */
+
+.nav-item {
+  border: 2px solid transparent;
+  border-radius: 0;
+  color: #000;
+  font-weight: 800;
+  transition:
+    transform var(--pop-ease),
+    box-shadow var(--pop-ease),
+    background-color var(--pop-ease);
+}
+
+.nav-item:hover {
+  background: var(--pop-blue);
+  border-color: #000;
+  box-shadow: 3px 3px 0 #000;
+  transform: translate(-1px, -1px);
+}
+
+.nav-item.active {
+  background: var(--pop-yellow);
+  border: var(--ui-bw) solid #000;
+  box-shadow: 3px 3px 0 #000;
+  color: #000;
+}
+
+.nav-item.active::before {
+  display: none;
+}
+
+.nav-group-title {
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  color: #000;
+}
+
+.tab-item {
+  border-top: 0;
+  color: #000;
+  font-weight: 800;
+}
+
+.tab-item.active {
+  background: var(--pop-yellow);
+  box-shadow: inset 0 3px 0 #000;
+  color: #000;
+}
+
+.brand-mark {
+  border: var(--ui-bw-bold) solid #000;
+  border-radius: 0;
+  background: var(--pop-pink);
+  color: #000;
+  box-shadow: 3px 3px 0 #000;
+  font-weight: 900;
+}
+
+/* ---------------------------------------------------------------- 分段控件 */
+
+.segment {
+  border: var(--ui-bw) solid #000;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.segment button {
+  border-radius: 0;
+  font-weight: 800;
+  transition:
+    background-color var(--pop-ease),
+    transform var(--pop-ease);
+}
+
+.segment button.active {
+  background: var(--pop-yellow);
+  color: #000;
+  border: 2px solid #000;
+}
+
+.segment button:not(.active):hover {
+  background: var(--pop-blue);
+}
+
+/* ---------------------------------------------------------------- 表格 */
+
+.bl-table,
+table.ledger,
+.ledger {
+  border: var(--ui-bw-bold) solid #000;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: var(--ui-shadow-2);
+}
+
+.bl-head {
+  background: var(--pop-yellow);
+  border-bottom: var(--ui-bw) solid #000;
+  font-weight: 900;
+}
+
+.bl-row {
+  border-bottom: 2px solid #000;
+}
+
+.bl-row:hover {
+  background: #fffbe0;
+}
+
+/* ---------------------------------------------------------------- 弹窗 */
+
+.modal,
+.modal-wide {
+  border: var(--ui-bw-bold) solid #000;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: 8px 8px 0 #000;
+}
+
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------------------------------------------------------------- 图表卡片 */
+
+.chart-card {
+  box-shadow: var(--ui-shadow-2);
+}
+
+/* ---------------------------------------------------------------- 焦点可见 */
+
+a:focus-visible,
+button:focus-visible,
+[role='button']:focus-visible,
+.tab-item:focus-visible,
+.nav-item:focus-visible {
+  outline: 3px solid var(--pop-blue);
+  outline-offset: 2px;
+}
+
+
+/* ---------------------------------------------------------------- 手机 */
+
+@media (max-width: 719px) {
+  .app-rail {
+    border-right: 0;
+  }
+
+  .section,
+  .card,
+  .ov-main,
+  .ov-side-card,
+  .chart-card,
+  .table-card,
+  .bl-filters,
+  .bl-bulk,
+  .reconcile,
+  .insight,
+  .ai-panel {
+    box-shadow: 3px 3px 0 #000;
+  }
+}
+
+/* ---------------------------------------------------------------- 标签补丁 */
+
+/* 旧 tokens 把 --ui-warn / --ui-danger 同时用作文字色，叠在黄底/粉底上会看不见；
+   波普风格里标签一律黑字，语义靠底色区分。 */
+.tag,
+.tag * {
+  color: #000;
+}
+
+.tag-warn,
+.tag-yellow {
+  background: var(--pop-yellow);
+}
+
+.tag-danger,
+.tag-pink {
+  background: var(--pop-pink);
+}
+
+.issue-badge,
+.badge,
+.pill {
+  border: 2px solid #000;
+  border-radius: 0;
+  color: #000;
+  font-weight: 800;
+}
+/* 旧规则用的是 .tag.demo / .tag.teal / .tag.error 这类双类名，这里按同样形态覆盖 */
+.tag.demo {
+  background: var(--pop-yellow);
+  color: #000;
+  border-color: #000;
+}
+
+.tag.teal {
+  background: var(--pop-blue);
+  color: #000;
+}
+
+.tag.error {
+  background: var(--pop-pink);
+  color: #000;
+}
+
+.tag.ghost {
+  background: #fff;
+  color: #000;
+}
+
+/* 资金构成条：换成高饱和纯色，与图例一致 */
+.ov-bar {
+  border: 3px solid #000;
+  height: 16px;
+  background: #fff;
+}
+
+.ov-bar-seg.spent {
+  background: #ff2d55;
+}
+
+.ov-bar-seg.needed {
+  background: #00bfff;
+}
+
+.ov-bar-seg.savings {
+  background: #ff69b4;
+}
+
+.ov-bar-seg.free {
+  background: #ffdd00;
+}
+
+.ov-bar-seg.over {
+  background: #000;
+}
+
+/* ---------------------------------------------------------------- 表格列宽兜底 */
+
+/* 账单表格在 1024px 以上固定成同一套列宽，避免换风格后被旧断点规则挤丢列 */
+@media (min-width: 1024px) {
+  .bl-head,
+  .bl-row {
+    display: grid;
+    grid-template-columns: 30px 82px minmax(120px, 1fr) 104px 64px 76px 68px 100px 96px;
+    column-gap: 8px;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .bl-head > *,
+  .bl-row > * {
+    min-width: 0;
+  }
+
+  .bl-row .c-merchant,
+  .bl-row .c-desc {
+    white-space: normal;
+  }
+}
+/* ---------------------------------------------------------------- 表格布局复位 */
+
+/* 旧的手机卡片网格（grid-template-areas）被写在了媒体查询之外，导致任何宽度下
+   表头与行都折成两行。这里在 ≥720px 明确复位成九列网格。 */
+@media (min-width: 720px) {
+  .bl-head,
+  .bl-row {
+    display: grid;
+    grid-template-columns: 30px 82px minmax(120px, 1fr) 104px 64px 76px 68px 100px 96px;
+    grid-template-areas: none;
+    column-gap: 8px;
+    row-gap: 0;
+    align-items: center;
+  }
+
+  .bl-head > *,
+  .bl-row > * {
+    grid-area: auto;
+    min-width: 0;
+  }
+
+  .bl-row .c-body {
+    display: contents;
+  }
+
+  .bl-row .c-meta {
+    display: contents;
+  }
+
+  .bl-row .c-check {
+    margin-left: 0;
+  }
+
+  .bl-row .c-cat select {
+    max-width: 132px;
+  }
+
+  .bl-row .c-ops {
+    justify-content: flex-end;
+  }
+}
+/* 强制九列定位：旧手机卡片规则写在媒体查询之外，只能逐个显式指定列号 */
+@media (min-width: 720px) {
+  .bl-head .c-check,
+  .bl-row .c-check {
+    grid-column: 1;
+  }
+
+  .bl-head .c-date,
+  .bl-row .c-date {
+    grid-column: 2;
+  }
+
+  .bl-head .c-desc,
+  .bl-row .c-desc {
+    grid-column: 3;
+  }
+
+  .bl-head .c-cat,
+  .bl-row .c-cat {
+    grid-column: 4;
+  }
+
+  .bl-head .c-nature,
+  .bl-row .c-nature {
+    grid-column: 5;
+  }
+
+  .bl-head .c-source,
+  .bl-row .c-source {
+    grid-column: 6;
+  }
+
+  .bl-head .c-status,
+  .bl-row .c-status {
+    grid-column: 7;
+  }
+
+  .bl-head .c-amount,
+  .bl-row .c-amount {
+    grid-column: 8;
+  }
+
+  .bl-head .c-ops,
+  .bl-row .c-ops {
+    grid-column: 9;
+  }
+
+  .bl-head .c-body,
+  .bl-row .c-body,
+  .bl-head .c-meta,
+  .bl-row .c-meta {
+    display: contents !important;
+  }
+
+  .bl-head > *,
+  .bl-row > * {
+    grid-row: 1 !important;
+  }
+}
+/* 设置页这类「大节套行」的页面：节本身不加框，避免嵌套卡片；由行承担框与阴影 */
+.section {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+}
+
+.section-head {
+  border-bottom: 3px solid #000;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.section-title {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+/* 节标题右侧那行说明允许换行，不能被框裁掉 */
+.section-head .section-note,
+.section-head .muted {
+  white-space: normal;
+  text-align: right;
+  max-width: 60%;
+}
+
+/* 行级容器承担粗框与硬阴影 */
+.reconcile,
+.resolve-row,
+.setting-row {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  background: #fff;
+  margin-bottom: 12px;
+}
+
+.reconcile-row,
+.resolve-row + .resolve-row {
+  border-top: 2px solid #000;
+}
+
+.reconcile-row:first-child {
+  border-top: 0;
+}
+
+/* 提示块不要和大节边框叠在一起 */
+.section > .note {
+  margin: 0 0 12px;
+}
+/* ---------------------------------------------------------------- 选项按钮组 */
+
+/* 购买页「紧迫程度」「是否有替代品」这类选项：横向排列，选中黄底黑框 */
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  margin: 0 8px 8px 0;
+  border: 3px solid #000;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 #000;
+  transition:
+    transform var(--pop-ease),
+    box-shadow var(--pop-ease),
+    background-color var(--pop-ease);
+}
+
+.choice:hover {
+  background: var(--pop-blue);
+  box-shadow: 5px 5px 0 #000;
+  transform: translate(-1px, -1px) scale(1.02);
+}
+
+.choice.selected {
+  background: var(--pop-yellow);
+  box-shadow: 4px 4px 0 #000;
+}
+
+/* 若外层是纵向 flex，强制改成横向换行 */
+
+/* ---------------------------------------------------------------- 导入向导 */
+
+/* 步骤条 */
+.stepper,
+.stepper-item {
+  border: 0;
+  background: transparent;
+  color: #000;
+}
+
+.stepper-item .index,
+.stepper-item .step-index {
+  border: 3px solid #000;
+  background: #fff;
+  color: #000;
+  font-weight: 900;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.stepper-item.active .index,
+.stepper-item.active .step-index {
+  background: var(--pop-yellow);
+}
+
+.stepper-item.done .index,
+.stepper-item.done .step-index {
+  background: var(--pop-blue);
+}
+
+
+/* 预览表：黑框 + 黄表头 */
+.preview-table table,
+table.preview,
+table.grid {
+  border: 4px solid #000;
+  background: #fff;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.preview-table thead th,
+table.preview thead th,
+table.grid thead th {
+  background: var(--pop-yellow);
+  border-bottom: 3px solid #000;
+  font-weight: 900;
+  color: #000;
+}
+
+.preview-table td,
+table.preview td,
+table.grid td {
+  border-bottom: 2px solid #000;
+}
+
+/* 管理页表格（人设 / 邀请码）沿用同一套 */
+table.admin,
+.admin-table,
+.table-wrap table {
+  border: 4px solid #000;
+  background: #fff;
+  box-shadow: 4px 4px 0 #000;
+}
+
+table.admin thead th,
+.admin-table thead th,
+.table-wrap table thead th {
+  background: var(--pop-yellow);
+  border-bottom: 3px solid #000;
+  font-weight: 900;
+  color: #000;
+}
+
+table.admin td,
+.admin-table td,
+.table-wrap table td {
+  border-bottom: 2px solid #000;
+}
+
+/* 代码/等宽提示（Tailscale 命令、接口名）不要用灰色 */
+code,
+.mono,
+.kbd {
+  background: #fff2a8;
+  border: 2px solid #000;
+  padding: 0 4px;
+  color: #000;
+  font-weight: 700;
+}
+/* 上传选择区：旧样式用 1px 浅灰虚线，换成粗黑虚线框 */
+.upload-label {
+  border: 3px solid #000 !important;
+  border-radius: 0;
+  background: var(--pop-yellow);
+  color: #000;
+  font-weight: 900;
+  box-shadow: 4px 4px 0 #000;
+  padding: 12px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  transition:
+    transform var(--pop-ease),
+    box-shadow var(--pop-ease);
+}
+
+.upload-label:hover {
+  box-shadow: 6px 6px 0 #000;
+  transform: translate(-2px, -2px) scale(1.02) rotate(-1deg);
+}
+
+/* 包住上传按钮的那一圈虚线容器也改成黑框 */
+.drop-zone,
+.upload-zone,
+.file-zone,
+.dropzone {
+  border: 4px dashed #000 !important;
+  background: #fff;
+}
+
+/* ============================================================================
+   第二轮收尾：按真实 DOM 修正 + 色/字分离 + 装饰网点
+   ============================================================================ */
+
+/* -------------------------------------------------- 1. 资金构成条与图例同源 */
+
+:root {
+  --pop-spent: #ff2d55;
+  --pop-needed: #00bfff;
+  --pop-savings: #ff69b4;
+  --pop-free: #ffdd00;
+  --pop-over: #000000;
+}
+
+.ov-bar-seg.spent {
+  background: var(--pop-spent);
+}
+
+.ov-bar-seg.needed {
+  background: var(--pop-needed);
+}
+
+.ov-bar-seg.savings {
+  background: var(--pop-savings);
+}
+
+.ov-bar-seg.free {
+  background: var(--pop-free);
+}
+
+.ov-bar-seg.over {
+  background: var(--pop-over);
+}
+
+/* 真实图例节点是 .ov-dot.*，不是伪元素；同时清掉旧 opacity 混色 */
+.ov-dot,
+.ov-legend .ov-dot {
+  opacity: 1 !important;
+  border: 2px solid #000;
+  border-radius: 0;
+}
+
+.ov-dot.spent {
+  background: var(--pop-spent) !important;
+}
+
+.ov-dot.needed {
+  background: var(--pop-needed) !important;
+}
+
+.ov-dot.savings {
+  background: var(--pop-savings) !important;
+}
+
+.ov-dot.free {
+  background: var(--pop-free) !important;
+}
+
+.ov-dot.over {
+  background: var(--pop-over) !important;
+}
+
+/* -------------------------------------------------- 2. 文字色与填充色分离 */
+
+/* 黄/绿/粉只做填充；浅底上的正文、标题、金额、标签一律黑字 */
+.note,
+.note *,
+.note strong,
+.note.warn,
+.note.warn *,
+.note.error,
+.note.error *,
+.note.ok,
+.note.ok *,
+.note.info,
+.note.info * {
+  color: #000;
+}
+
+.note.warn,
+.note-error,
+.note.error {
+  background: #fff9d6;
+}
+
+.note.ok {
+  background: #e7ffe9;
+}
+
+.note.error,
+.note-error {
+  background: #ffe3ea;
+}
+
+/* 语义尽量由文字与边框表达，不靠彩色小字 */
+.amount.income,
+.money.income,
+.c-amount.income {
+  color: #000;
+}
+
+.text-warn,
+.text-danger,
+.text-ok,
+.muted-warn,
+.field-error,
+.error-text {
+  color: #000;
+  font-weight: 700;
+}
+
+/* 旧令牌里仍带松绿/灰的别名与底色，统一压成波普值 */
+:root {
+  --ui-brand-deep: #000000;
+  --ui-surface-2: #ffffff;
+  --ui-surface-3: #fff9d6;
+  --ui-brand-bg: #ffdd00;
+  --ui-teal-bg: #cdf2ff;
+  --ui-ok-bg: #d6f8dc;
+  --ui-warn-bg: #fff3b0;
+  --ui-danger-bg: #ffd4dc;
+  --ui-muted: #000000;
+  --ui-shadow: 4px 4px 0 #000;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --teal: #00bfff;
+  --ink: #000000;
+  --ink-soft: #111111;
+  --paper: #ffffff;
+}
+
+/* 禁用态：白底黑字黑框 + 明确说明，不用灰色与整体透明 */
+.btn:disabled,
+button:disabled {
+  background: #fff !important;
+  color: #000 !important;
+  border: 3px dashed #000 !important;
+  box-shadow: 2px 2px 0 #000 !important;
+  opacity: 1 !important;
+  cursor: not-allowed;
+}
+
+[aria-disabled='true'] {
+  opacity: 1 !important;
+}
+
+/* -------------------------------------------------- 3. 上传区（真实类名 .upload-box） */
+
+.upload-box {
+  border: 4px dashed #000 !important;
+  background: #ffffff;
+  box-shadow: 4px 4px 0 #000;
+  padding: 16px;
+}
+
+.upload-box:hover {
+  background: #fffbe0;
+}
+
+.upload-box .upload-label {
+  border: 3px solid #000 !important;
+  background: var(--pop-yellow);
+  color: #000;
+  font-weight: 900;
+  min-height: 48px;
+  padding: 12px 18px;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.upload-box .hint,
+.upload-box .upload-hint {
+  color: #000;
+}
+
+/* 文件列表 / 错误 / 禁用 */
+.file-list,
+.upload-list {
+  border: 3px solid #000;
+  background: #fff;
+}
+
+.file-list li,
+.upload-list li {
+  border-bottom: 2px solid #000;
+  color: #000;
+}
+
+.upload-box.is-error,
+.upload-box.error {
+  background: #ffe3ea;
+}
+
+.upload-box.is-disabled,
+.upload-box:has(input:disabled) {
+  background: #fff;
+  border-style: solid;
+}
+
+/* -------------------------------------------------- 4. 装饰网点与漫画元素 */
+
+/* 只在明确安全的区域铺网点：卡片内边距里、标题旁，绝不压正文 */
+.ov-main,
+.ai-panel,
+.empty {
+  position: relative;
+  overflow: hidden;
+}
+
+.ov-main::after {
+  content: '';
+  position: absolute;
+  inset: auto 6px 6px auto;
+  width: 84px;
+  height: 56px;
+  pointer-events: none;
+  /* 纯点阵：黑点 + 粉点错半格；单点更小、间距更大，避免糊成灰色块 */
+  background-image:
+    radial-gradient(circle at 3px 3px, #000 1.5px, transparent 1.7px),
+    radial-gradient(circle at 8px 8px, var(--pop-spent) 1.5px, transparent 1.7px);
+  background-size: 10px 10px, 10px 10px;
+  opacity: 0.35;
+  transition: opacity var(--pop-ease);
+}
+
+.ov-main:hover::after {
+  opacity: 0.42;
+}
+
+
+
+/* -------------------------------------------------- 5. 动效：仅在支持 hover 的设备启用 */
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled),
+  .upload-box .upload-label:hover {
+    transform: translate(-2px, -2px) scale(1.04) rotate(-2deg);
+    box-shadow: 6px 6px 0 #000;
+  }
+
+  .nav-item:hover {
+    transform: translate(-1px, -1px) scale(1.01) rotate(-0.6deg);
+  }
+
+  .choice:hover {
+    transform: translate(-1px, -1px) scale(1.03) rotate(-1deg);
+  }
+}
+
+/* 触屏不做悬停变换，避免“点两下”错觉 */
+@media (hover: none) {
+  .btn:hover,
+  .nav-item:hover,
+  .choice:hover,
+  .upload-box .upload-label:hover {
+    transform: none;
+  }
+}
+
+/* -------------------------------------------------- 6. 减少动态（放最后，确保覆盖） */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .btn,
+  .nav-item,
+  .choice,
+  .segment button,
+  .upload-box .upload-label,
+  .tab-item {
+    transform: none !important;
+  }
+
+  .ov-main::after {
+    opacity: 0.18 !important;
+  }
+}
+
+/* -------------------------------------------------- 7. 焦点：蓝环 + 黑边组合 */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role='button']:focus-visible,
+.tab-item:focus-visible,
+.nav-item:focus-visible {
+  outline: 3px solid var(--pop-blue);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #000;
+}
+/* 选项组最终兜底：容器若被旧样式设成 grid/column，这里强制横排换行 */
+
+
+/* ============================================================================
+   最终收敛块（本文件唯一一处集中定义，替代此前分散/猜错的规则）
+   ============================================================================ */
+
+/* ---------------------------------------------------- 提示块：四边黑框 + 纯色底 */
+
+.note {
+  border: 4px solid #000;
+  background: #fff9d6;
+  color: #000;
+  box-shadow: 4px 4px 0 #000;
+  padding: 12px 14px;
+}
+
+.note.warn,
+.note-warn {
+  background: #fff3b0;
+}
+
+.note.error,
+.note-error {
+  background: #ffe3ea;
+}
+
+.note.ok,
+.note-success {
+  background: #d6f8dc;
+}
+
+.note.info {
+  background: #cdf2ff;
+}
+
+.note .note-title,
+.note strong {
+  color: #000;
+  font-weight: 900;
+}
+
+/* ---------------------------------------------------- 购买选项：.field > .choice-row > .choice */
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 3px solid #000;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 #000;
+  transition:
+    transform var(--pop-ease),
+    box-shadow var(--pop-ease),
+    background-color var(--pop-ease);
+}
+
+.choice.selected {
+  background: var(--pop-yellow);
+  box-shadow: 4px 4px 0 #000;
+}
+
+/* ---------------------------------------------------- AI 建议标题贴纸（真实容器 .ai-section） */
+
+.ai-section .section-title::after,
+.ai-section h2::after {
+  content: 'POW!';
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 8px;
+  border: 3px solid #000;
+  background: var(--pop-pink);
+  color: #000;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  transform: rotate(-6deg);
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* ---------------------------------------------------- 空状态：泡泡尾巴不被裁 */
+
+.empty {
+  position: relative;
+  overflow: visible;
+  border: 4px solid #000 !important;
+  background: #fff !important;
+  box-shadow: 4px 4px 0 #000;
+  margin-bottom: 18px;
+}
+
+.empty::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  bottom: -13px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-right: 4px solid #000;
+  border-bottom: 4px solid #000;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------- 动效：唯一一套定义 */
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px) scale(1.04) rotate(-2deg);
+    box-shadow: 6px 6px 0 #000;
+  }
+
+  .nav-item:hover {
+    transform: translate(-1px, -1px) scale(1.01);
+    box-shadow: 3px 3px 0 #000;
+  }
+
+  .choice:hover {
+    transform: translate(-1px, -1px) scale(1.03) rotate(-1deg);
+    box-shadow: 5px 5px 0 #000;
+  }
+
+  .upload-box .upload-label:hover {
+    transform: translate(-2px, -2px) scale(1.02);
+    box-shadow: 6px 6px 0 #000;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .btn:hover,
+  .nav-item:hover,
+  .choice:hover,
+  .upload-box .upload-label:hover {
+    transform: none;
+    box-shadow: 3px 3px 0 #000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .btn,
+  .btn:hover,
+  .btn:active,
+  .nav-item,
+  .nav-item:hover,
+  .choice,
+  .choice:hover,
+  .tab-item,
+  .segment button,
+  .upload-box .upload-label {
+    transform: none !important;
+  }
+}
+
+/* 购买页「紧迫程度」：桌面占两列，宽度足够时并排，窄屏自然换行 */
+.form-grid .field-span-2 {
+  grid-column: span 2;
+}
+
+@media (max-width: 719px) {
+  .form-grid .field-span-2 {
+    grid-column: span 1;
+  }
+}
+
+/* 固定底部导航占位：≤1023px 时页面底部留出导航高度，最后一行控件不被压住
+   （tabbar-safe） */
+@media (max-width: 1023px) {
+  .page {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+/* AI 猜分类 / 复核结果：固定操作列，避免理由长文本挤窄确认按钮 */
+.ai-candidates {
+  min-width: 0;
+}
+
+.ai-candidate-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+table.ai-candidate-table {
+  width: 100%;
+  min-width: 900px;
+  table-layout: fixed;
+}
+
+.ai-candidate-table .candidate-col-record { width: 190px; }
+.ai-candidate-table .candidate-col-current { width: 105px; }
+.ai-candidate-table .candidate-col-suggestion { width: 130px; }
+.ai-candidate-table .candidate-col-source { width: 145px; }
+.ai-candidate-table .candidate-col-review-actions { width: 230px; }
+.ai-candidate-table .candidate-col-action { width: 120px; }
+
+.ai-candidate-table th,
+.ai-candidate-table td {
+  vertical-align: middle;
+}
+
+.ai-candidate-table .candidate-reason {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.ai-candidate-table .candidate-action-cell {
+  white-space: nowrap;
+}
+
+.ai-candidate-table .candidate-action-cell .btn {
+  white-space: nowrap;
+  min-width: max-content;
+}
+
+.ai-candidate-table .candidate-review-actions-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.consumption-pref-list {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+}
+
+.consumption-pref-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 12px 14px;
+  border: 3px solid #000;
+  background: #fff;
+  cursor: pointer;
+}
+
+.consumption-pref-row input {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--pop-yellow);
+}
+
+.consumption-pref-row span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.consumption-pref-row small {
+  color: #222;
+  line-height: 1.45;
+}
+

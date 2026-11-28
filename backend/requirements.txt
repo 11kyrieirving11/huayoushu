@@ -1,0 +1,17 @@
+# 花有数 · 后端依赖（阶段 1）
+# 安装： py -3.12 -m pip install -r backend\requirements.txt
+# 版本下限来自 2025 年实测可用的稳定版本；均为纯 Python 或有预编译 wheel，无需 C++ 编译器。
+
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic>=2.7,<3.0
+python-dotenv>=1.0,<2.0
+
+# 阶段 2（Excel 导入）会用到的库，提前装好，避免那时再现装依赖
+python-multipart>=0.0.9
+openpyxl>=3.1,<4.0
+pandas>=2.2,<3.0
+
+# 测试
+pytest>=8.0,<9.0
+httpx>=0.27,<1.0

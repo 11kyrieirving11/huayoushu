@@ -1,0 +1,119 @@
+/* 阶段 5A · 设计令牌
+   规范见 docs/UI设计规范.md。所有颜色都标注了实测对比度（tmp/ui5/contrast.py 算出）。
+   这一层只放变量与极少的全局基础样式；组件样式在 ui.css。 */
+
+:root {
+  /* ---------- 表面与文字 ---------- */
+  --ui-bg: #f6f7f3;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #fbfcf9;
+  --ui-ink: #172b25; /* 13.85 on bg / 14.91 on surface */
+  --ui-ink-2: #53665e; /* 5.69 / 6.12 */
+  --ui-ink-3: #62746b; /* 4.96 / 4.61 */
+  --ui-line: #dee5df; /* 装饰性分隔，1.28 */
+  --ui-line-2: #b7c4bb; /* 装饰性重分隔，1.81 */
+  --ui-control-line: #7e9288; /* 控件边界，3.30 on surface / 3.07 on bg */
+  --ui-focus: #2f7d5e; /* 焦点环，4.98 */
+
+  /* ---------- 品牌 ---------- */
+  --ui-brand: #246b53; /* 6.36 on surface；白字在其上 6.36 */
+  --ui-brand-deep: #1c5744;
+  --ui-brand-soft: #eaf3ed; /* 品牌字在其上 5.61 */
+
+  /* ---------- 语义 ---------- */
+  --ui-ok: #1f6e4e; /* 6.18 */
+  --ui-ok-bg: #eaf3ed;
+  --ui-warn: #8a5a14; /* 5.91 */
+  --ui-warn-bg: #fbf0dc; /* 文字在其上 5.23 */
+  --ui-danger: #b42332; /* 6.51 */
+  --ui-danger-bg: #fce9eb; /* 文字在其上 5.58 */
+  --ui-info: #3f5e70;
+  --ui-info-bg: #eef3f6;
+
+  /* ---------- 字体 ---------- */
+  --ui-font: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC",
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-fs-12: 12px;
+  --ui-fs-13: 13px;
+  --ui-fs-14: 14px;
+  --ui-fs-16: 16px;
+  --ui-fs-18: 18px;
+  --ui-fs-22: 22px;
+  --ui-fs-26: 26px;
+  --ui-fs-34: 34px;
+  --ui-fs-44: 44px;
+
+  /* ---------- 间距 4/8 ---------- */
+  --ui-s1: 4px;
+  --ui-s2: 8px;
+  --ui-s3: 12px;
+  --ui-s4: 16px;
+  --ui-s5: 20px;
+  --ui-s6: 24px;
+  --ui-s7: 32px;
+  --ui-s8: 40px;
+  --ui-s9: 56px;
+
+  /* ---------- 圆角与阴影 ---------- */
+  --ui-r-lg: 16px;
+  --ui-r-md: 14px;
+  --ui-r-sm: 10px;
+  --ui-r-xs: 8px;
+  --ui-r-pill: 999px;
+  --ui-shadow-1: 0 1px 2px rgba(23, 43, 37, 0.05), 0 1px 1px rgba(23, 43, 37, 0.03);
+  --ui-shadow-2: 0 12px 32px rgba(23, 43, 37, 0.12);
+
+  /* ---------- 布局 ---------- */
+  --ui-rail: 232px;
+  --ui-maxw: 1200px;
+  --ui-tabbar-h: 60px;
+
+  /* ---------- 动效 ---------- */
+  --ui-t-fast: 120ms;
+  --ui-t-base: 160ms;
+
+  /* ================= 旧变量别名 =================
+     还没改版的页面（预算 / 购买 / 导入 / 设置 / 管理员）继续用这些名字，
+     这里把它们指到新色板，避免两套颜色并存。 */
+  --paper: var(--ui-bg);
+  --paper-deep: #edf0ea;
+  --sheet: var(--ui-surface);
+  --ink: var(--ui-ink);
+  --ink-2: var(--ui-ink-2);
+  --ink-3: var(--ui-ink-3);
+  --line: var(--ui-line);
+  --line-strong: var(--ui-line-2);
+  --teal: var(--ui-brand);
+  --teal-deep: var(--ui-brand-deep);
+  --teal-soft: var(--ui-brand-soft);
+  --rouge: var(--ui-danger);
+  --rouge-soft: var(--ui-danger-bg);
+  --turmeric: var(--ui-warn);
+  --turmeric-soft: var(--ui-warn-bg);
+  --radius: 12px;
+  --rail: var(--ui-rail);
+}
+
+/* 纸张横纹是旧版为了「不显得像没加载完」加的，新版用留白与表面分层解决，这里直接关掉 */
+body::before {
+  display: none !important;
+}
+
+body {
+  background: var(--ui-bg);
+  color: var(--ui-ink);
+  font-family: var(--ui-font);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

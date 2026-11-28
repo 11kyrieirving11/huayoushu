@@ -1,0 +1,121 @@
+﻿{
+    "ok":  true,
+    "summary":  {
+                    "range":  {
+                                  "start":  "2026-09-01",
+                                  "end":  "2026-09-30",
+                                  "count":  1,
+                                  "filtered":  true
+                              },
+                    "totals":  {
+                                   "expense_cents":  5850,
+                                   "consumption_cents":  5850,
+                                   "refund_cents":  0,
+                                   "consumption_refund_cents":  0,
+                                   "non_consumption_refund_cents":  0,
+                                   "refund_unclear_cents":  0,
+                                   "refund_total_cents":  0,
+                                   "income_cents":  0,
+                                   "transfer_out_cents":  0,
+                                   "transfer_in_cents":  0,
+                                   "transfer_refund_cents":  0,
+                                   "redpacket_out_cents":  0,
+                                   "redpacket_in_cents":  0,
+                                   "redpacket_refund_cents":  0,
+                                   "internal_out_cents":  0,
+                                   "internal_in_cents":  0,
+                                   "transfer_cents":  0,
+                                   "redpacket_cents":  0,
+                                   "internal_cents":  0,
+                                   "count":  1,
+                                   "consumption_count":  1,
+                                   "pending_count":  0,
+                                   "failed_count":  0,
+                                   "closed_count":  0,
+                                   "refund_unclear_count":  0
+                               },
+                    "net_cents":  5850,
+                    "by_category":  [
+                                        {
+                                            "category":  "æ¥ç¨",
+                                            "amount_cents":  5850,
+                                            "count":  1,
+                                            "pct":  100.0
+                                        }
+                                    ],
+                    "by_nature":  [
+                                      {
+                                          "nature":  "consumption",
+                                          "label":  "æ¶è´¹",
+                                          "out_cents":  5850,
+                                          "in_cents":  0,
+                                          "refund_cents":  0,
+                                          "amount_cents":  5850,
+                                          "count":  1
+                                      }
+                                  ],
+                    "top_merchants":  [
+                                          {
+                                              "merchant":  "ä¸æè¶\u0085å¸",
+                                              "amount_cents":  5850,
+                                              "count":  1
+                                          }
+                                      ],
+                    "daily":  [
+                                  {
+                                      "date":  "2026-09-12",
+                                      "expense_cents":  5850
+                                  }
+                              ],
+                    "monthly":  [
+                                    {
+                                        "month":  "2026-09",
+                                        "expense_cents":  5850,
+                                        "refund_cents":  0,
+                                        "other_refund_cents":  0
+                                    }
+                                ],
+                    "refund_detail":  [
+
+                                      ],
+                    "refund_note":  "",
+                    "completeness":  {
+                                         "total_records":  3,
+                                         "counted_records":  1,
+                                         "pending_count":  0,
+                                         "missing_category_count":  0,
+                                         "has_demo":  false,
+                                         "by_platform":  [
+                                                             {
+                                                                 "platform":  "unknown",
+                                                                 "label":  "ä¸ç¡®å®",
+                                                                 "count":  1
+                                                             }
+                                                         ],
+                                         "by_source":  [
+                                                           {
+                                                               "source":  "manual",
+                                                               "label":  "æå¨å½å\u0085¥",
+                                                               "count":  1
+                                                           }
+                                                       ],
+                                         "by_category_source":  [
+                                                                    {
+                                                                        "source":  "user",
+                                                                        "label":  "ä½ æå¨éç",
+                                                                        "count":  1
+                                                                    }
+                                                                ],
+                                         "text":  "ç»è®¡èå´æ¯ 2026-09-01 å° 2026-09-30 å\u0085± 1 ç¬å·²å½å\u0085¥è®°å½ï¼æ²¡å¯¼å\u0085¥çæ¶è´¹ä¸ä¼åºç°å¨è¿éã"
+                                     },
+                    "unmatched_refund_hint":  0
+                },
+    "budget":  {
+                   "has_plan":  false,
+                   "available_cents":  null,
+                   "consumption_vs_budget":  {
+
+                                             }
+               },
+    "note":  "éé¢åç¬æ°é½æ¯åç«¯æå\u0085¨éè®°å½ç®åºæ¥çï¼å¾è¡¨åªæ¯æåä¸ä»½æ°å­ç»åºæ¥ã"
+}

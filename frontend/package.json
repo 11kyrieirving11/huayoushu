@@ -1,0 +1,34 @@
+{
+  "name": "huayoushu-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:routes": "node tests/admin-routes.mjs",
+    "test:import": "node tests/import-preview.mjs",
+    "test:ai-range": "node tests/overview-ai-range.mjs",
+    "test:memory": "node tests/category-memory.mjs",
+    "test:ui": "npm run test:routes && npm run test:import && npm run test:ai-range && npm run test:memory && npm run test:remote && npm run test:stage5a && npm run test:screenshot && npm run test:purchase && npm run test:ai-candidates && npm run test:all-records && npm run test:keeprows",
+    "test:remote": "node tests/remote-mode.mjs",
+    "test:screenshot": "node tests/screenshot-import.mjs",
+    "test:stage5a": "node tests/stage5a-wrapup.mjs",
+    "test:purchase": "node tests/purchase-choice.mjs",
+    "test:ai-candidates": "node tests/ai-candidate-layout.mjs",
+    "test:all-records": "node tests/all-records.mjs",
+    "test:keeprows": "node tests/screenshot-keeprows.mjs"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "jsdom": "^30.1.3",
+    "vite": "^5.4.8"
+  }
+}

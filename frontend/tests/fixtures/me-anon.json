@@ -1,0 +1,13 @@
+﻿{
+    "ok":  true,
+    "authenticated":  false,
+    "user":  null,
+    "env":  "development",
+    "env_label":  "å¼å / æ¬æºä¸ªäººä½¿ç¨",
+    "login_required":  false,
+    "registration":  {
+                         "open":  false,
+                         "invite_required":  true
+                     },
+    "is_admin":  false
+}

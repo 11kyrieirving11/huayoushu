@@ -1,0 +1,69 @@
+﻿{
+    "ok":  true,
+    "budget":  {
+                   "has_plan":  false,
+                   "needs_plan":  true,
+                   "message":  "è¿æ²¡æçæä¸­çé¢ç®è®¡åï¼å\u0085å¨ãé¢ç®è®¡åãéå¡«åçæ´»è´¹åå¿\u0085è¦æ¯åºã"
+               },
+    "totals":  {
+                   "expense_cents":  47850,
+                   "refund_cents":  0,
+                   "income_cents":  0,
+                   "transfer_cents":  0,
+                   "net_expense_cents":  47850,
+                   "failed_count":  0,
+                   "closed_count":  0,
+                   "pending_count":  0,
+                   "pending_expense_cents":  0,
+                   "counted_count":  3
+               },
+    "by_category":  [
+                        {
+                            "category":  "å\u0085¶ä»",
+                            "amount_cents":  30000
+                        },
+                        {
+                            "category":  "é¤é¥®",
+                            "amount_cents":  12000
+                        },
+                        {
+                            "category":  "æ¥ç¨",
+                            "amount_cents":  5850
+                        }
+                    ],
+    "net_total_cents":  47850,
+    "top_items":  [
+                      {
+                          "merchant":  "è½¬ç»åå­¦",
+                          "amount_cents":  30000,
+                          "count":  1
+                      },
+                      {
+                          "merchant":  "æ¬æé£å ",
+                          "amount_cents":  12000,
+                          "count":  1
+                      },
+                      {
+                          "merchant":  "ä¸æè¶\u0085å¸",
+                          "amount_cents":  5850,
+                          "count":  1
+                      }
+                  ],
+    "coverage":  {
+                     "first_date":  "2026-09-12",
+                     "last_date":  "2026-10-06",
+                     "counted_count":  3
+                 },
+    "by_source":  [
+                      {
+                          "source":  "manual",
+                          "count":  3
+                      }
+                  ],
+    "has_demo":  false,
+    "completeness_text":  "æ°æ®å®æ´æ§å°æªç¡®è®¤ï¼è¿éçç»è®¡åªè¦çä½ å·²å½å\u0085¥æå·²å¯¼å\u0085¥çè´¦åï¼å¹¶ä¸ä»£è¡¨æ´æå\u0085¨é¨æµæ°´ã",
+    "ai":  {
+               "configured":  false,
+               "note":  "é¶æ®µ 1 æªæ¥å\u0085¥æ¨¡åæå¡ï¼é¡µé¢ä¸çè¯´ææå­å\u0085¨é¨ç±ç¨åºè§åçæã"
+           }
+}
